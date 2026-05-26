@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" version="1.0" client="site" method="upgrade">
+    <name>_MOD Message</name>
+    <author>DI Philipp Salmutter</author>
+    <version>1.0.0</version>
+    <description>Eyebrow, zweiteilige Überschrift, Fließtext und optionaler CTA-Button.</description>
+    <files>
+        <filename module="mod_message">mod_message.php</filename>
+        <filename>mod_message.xml</filename>
+        <filename>index.html</filename>
+        <folder>tmpl</folder>
+    </files>
+    <media folder="media" destination="mod_message">
+        <folder>css</folder>
+    </media>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+
+                <field
+                    name="eyebrow"
+                    type="text"
+                    label="Eyebrow"
+                    description="Kleine Zeile über der Überschrift (optional)"
+                    size="60"
+                />
+
+                <field
+                    name="headline_primary"
+                    type="text"
+                    label="Überschrift (primär)"
+                    description="Hervorgehobener Teil der Überschrift"
+                    required="true"
+                    size="80"
+                />
+
+                <field
+                    name="headline_secondary"
+                    type="text"
+                    label="Überschrift (sekundär)"
+                    description="Regulärer Teil der Überschrift, folgt dem primären Teil (optional)"
+                    size="80"
+                />
+
+                <field
+                    name="body"
+                    type="editor"
+                    label="Text"
+                    description="Fließtext unter der Überschrift (optional)"
+                    filter="safehtml"
+                    buttons="false"
+                />
+
+                <field
+                    name="cta_linktype"
+                    type="radio"
+                    label="CTA Linktyp"
+                    description="Art des CTA-Buttons"
+                    class="btn-group btn-group-yesno"
+                    default="none"
+                >
+                    <option value="none">Keiner</option>
+                    <option value="url">URL</option>
+                    <option value="article">Artikel</option>
+                    <option value="menu">Menüpunkt</option>
+                </field>
+
+                <field
+                    name="cta_url"
+                    type="url"
+                    label="CTA URL"
+                    description="Externer Link für den Button"
+                    showon="cta_linktype:url"
+                    size="50"
+                />
+
+                <field
+                    name="cta_article"
+                    type="modal_article"
+                    addfieldprefix="Joomla\Component\Content\Administrator\Field"
+                    label="CTA Artikel"
+                    description="Zu verlinkender Artikel"
+                    showon="cta_linktype:article"
+                    select="true"
+                    new="false"
+                    edit="true"
+                    clear="true"
+                />
+
+                <field
+                    name="cta_menu"
+                    type="modal_menu"
+                    addfieldprefix="Joomla\Component\Menus\Administrator\Field"
+                    label="CTA Menüpunkt"
+                    description="Zu verlinkender Menüpunkt"
+                    showon="cta_linktype:menu"
+                    select="true"
+                    new="false"
+                    edit="true"
+                    clear="true"
+                />
+
+                <field
+                    name="cta_text"
+                    type="text"
+                    label="CTA Button Text"
+                    default="Mehr erfahren"
+                    description="Text des CTA-Buttons"
+                    showon="cta_linktype!:none"
+                    size="30"
+                />
+
+                <field
+                    name="cta_target"
+                    type="radio"
+                    label="CTA Ziel"
+                    description="Linkziel für externe URLs"
+                    class="btn-group btn-group-yesno"
+                    default="_self"
+                    showon="cta_linktype:url"
+                >
+                    <option value="_self">Gleiches Fenster</option>
+                    <option value="_blank">Neues Fenster</option>
+                </field>
+
+            </fieldset>
+        </fields>
+    </config>
+</extension>
