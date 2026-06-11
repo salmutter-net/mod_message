@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="module" version="1.0" client="site" method="upgrade">
-    <name>_MOD Message</name>
+    <name>_MOD Text-Only</name>
     <author>DI Philipp Salmutter</author>
     <version>1.0.0</version>
-    <description>Eyebrow, zweiteilige Überschrift, Fließtext und optionaler CTA-Button.</description>
+    <description>mod_message: Eyebrow, zweiteilige Überschrift, Fließtext und optionaler CTA-Button.</description>
     <files>
         <filename module="mod_message">mod_message.php</filename>
         <filename>mod_message.xml</filename>
